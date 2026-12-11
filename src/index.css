@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-hand: 'Caveat', cursive;
+    --font-script: 'Dancing Script', cursive;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: #4a3525;
+    background-color: #fffbf0;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-letter-serif {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Scrapbook paper textures and patterns */
+.bg-pattern-butter-dots {
+  background-image: radial-gradient(rgba(234, 179, 8, 0.16) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+.bg-pattern-pink-gingham {
+  background-image:
+    linear-gradient(90deg, rgba(244, 114, 182, 0.08) 50%, transparent 50%),
+    linear-gradient(rgba(244, 114, 182, 0.08) 50%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+.bg-pattern-cream-linen {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(161, 98, 7, 0.03) 0px, rgba(161, 98, 7, 0.03) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(161, 98, 7, 0.03) 0px, rgba(161, 98, 7, 0.03) 1px, transparent 1px, transparent 4px);
+}
+
+.bg-pattern-watercolor-wash {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.45), transparent 45%),
+    radial-gradient(circle at 86% 16%, rgba(252, 231, 243, 0.5), transparent 42%),
+    radial-gradient(circle at 78% 82%, rgba(237, 233, 254, 0.45), transparent 45%),
+    radial-gradient(circle at 18% 84%, rgba(209, 250, 229, 0.35), transparent 42%);
+}
+
+.scrapbook-card {
+  box-shadow:
+    0 10px 30px -10px rgba(74, 53, 37, 0.12),
+    0 2px 8px rgba(74, 53, 37, 0.05);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 12px 24px -8px rgba(74, 53, 37, 0.18),
+    0 2px 6px rgba(74, 53, 37, 0.08);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(35px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.06, 0.94) skewX(-3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.96, 1.08) skewX(2deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.04, 0.98) skewX(-1deg);
+    opacity: 1;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5s ease-in-out infinite;
+}
+
+.animate-petal-drift {
+  animation: petal-drift 12s linear infinite;
+}
+
+.animate-flame-flicker {
+  animation: flame-flicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-petal-drift,
+  .animate-flame-flicker {
+    animation: none !important;
+  }
+}
+
+/* Print stylesheet for Letter Studio PDF export */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-letter-sheet,
+  #printable-letter-sheet * {
+    visibility: visible !important;
+  }
+  #printable-letter-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 36px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Official Google Sign-In Material Button */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Roboto', 'Quicksand', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  height: 44px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 16px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.218s, border-color 0.218s, box-shadow 0.218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  max-width: 400px;
+  min-width: min-content;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 12px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 1;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  transition: opacity 0.218s;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff61;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:disabled .gsi-material-button-contents,
+.gsi-material-button:disabled .gsi-material-button-icon {
+  opacity: 0.38;
+}
+
+.gsi-material-button:not(:disabled):hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+
+.gsi-material-button:not(:disabled):hover .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.08;
+}
+
+.gsi-material-button:not(:disabled):active .gsi-material-button-state,
+.gsi-material-button:not(:disabled):focus .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.12;
+}
+

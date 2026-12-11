@@ -1,0 +1,6 @@
+{
+  "name": "A Little World Made Just For You",
+  "description": "An interactive sunflower garden and vintage scrapbook birthday surprise crafted with heartfelt letters, memories, games, and sweet surprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
